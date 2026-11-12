@@ -15,7 +15,7 @@ load_dotenv()
 
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
-DEFAULT_MODEL = "llama-3.1-8b-instant"
+DEFAULT_MODEL = "openai/gpt-oss-20b"
 
 st.set_page_config(
     page_title="PDF-Chat",
