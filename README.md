@@ -44,6 +44,3 @@ streamlit run app.py
 - Document chunks are embedded locally and never leave your machine — only your questions are sent to Groq for answer generation.
 - Better to set `GROQ_API_KEY` as an environment variable / Streamlit secret than paste it into the sidebar in a shared deployment.
 
-## 📄 License
-
-MIT
