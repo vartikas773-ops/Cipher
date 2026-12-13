@@ -22,10 +22,6 @@ button:disabled{opacity:.5;cursor:default}
 .you{align-self:flex-end;background:var(--cocoa);color:var(--white);border-bottom-right-radius:4px}
 .bot{align-self:flex-start;background:var(--beige);border-bottom-left-radius:4px}
 .wait{animation:pulse 1s infinite alternate}
-details{margin-top:.6rem;font-size:.85rem}
-summary{cursor:pointer}
-.tools{margin-top:.5rem}
-.tools button{font-size:.8rem;padding:.2rem .8rem}
 #form{display:flex;gap:.5rem;position:sticky;bottom:0;background:var(--white);padding:.8rem 0}
 #q{flex:1;min-width:0;font:inherit;padding:.6rem 1.1rem;border:2px solid var(--sage);border-radius:999px;background:var(--white);color:var(--cocoa)}
 #btn{background:var(--cocoa);color:var(--white)}

@@ -52,15 +52,6 @@ async function ask(question) {
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({question, chunks})});
     bot.textContent = r.answer;
-    const copy = add(add(bot, "div", "", "tools"), "button", "Copy");
-    copy.type = "button";
-    copy.onclick = async () => {
-      try { await navigator.clipboard.writeText(r.answer); copy.textContent = "Copied"; }
-      catch { copy.textContent = "Couldn’t copy"; }
-    };
-    const d = add(bot, "details", "");
-    add(d, "summary", "Show source passages");
-    r.sources.forEach(s => add(d, "p", `Page ${s.page}: ${s.text}`));
   } catch (e) {
     bot.textContent = e.message;
     $("q").value = question;
