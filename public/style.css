@@ -1,0 +1,35 @@
+:root{color-scheme:light;--cocoa:#372A23;--olive:#6A7E59;--sage:#BBC9AE;--beige:#D4C4B0;--white:#F7F7F0}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--white);color:var(--cocoa);font:16px/1.6 system-ui,sans-serif}
+header{background:var(--sage);text-align:center;padding:2rem 1rem;border-radius:0 0 32px 32px}
+h1{margin:0;font:700 2.6rem/1.1 Georgia,serif}
+header p{margin:.3rem 0 0}
+main{max-width:42rem;margin:auto;padding:1.5rem 1rem}
+#drop{display:block;text-align:center;padding:1.8rem 1rem;border:2px dashed var(--olive);border-radius:20px;cursor:pointer;transition:.2s}
+#drop:hover,#drop.over,#drop:focus-within{background:var(--beige);transform:translateY(-2px)}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+#drop strong,#drop span{display:block;overflow-wrap:anywhere}
+#drop span,.note{font-size:.85rem}
+.note,#status{text-align:center}
+#chips{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+button{font:inherit;cursor:pointer;border:1px solid var(--olive);border-radius:999px;padding:.5rem 1.1rem;background:var(--white);color:var(--cocoa);transition:.2s}
+button:hover:enabled{background:var(--sage)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+#log{display:flex;flex-direction:column;gap:.8rem;margin:1.2rem 0}
+.msg{max-width:85%;padding:.7rem 1rem;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere;animation:in .25s ease-out}
+.you{align-self:flex-end;background:var(--cocoa);color:var(--white);border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:var(--beige);border-bottom-left-radius:4px}
+.wait{animation:pulse 1s infinite alternate}
+details{margin-top:.6rem;font-size:.85rem}
+summary{cursor:pointer}
+.tools{margin-top:.5rem}
+.tools button{font-size:.8rem;padding:.2rem .8rem}
+#form{display:flex;gap:.5rem;position:sticky;bottom:0;background:var(--white);padding:.8rem 0}
+#q{flex:1;min-width:0;font:inherit;padding:.6rem 1.1rem;border:2px solid var(--sage);border-radius:999px;background:var(--white);color:var(--cocoa)}
+#btn{background:var(--cocoa);color:var(--white)}
+#btn:hover:enabled{background:var(--olive)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes pulse{to{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

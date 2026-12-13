@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cipher: chat with your PDF</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><h1>Cipher</h1><p>Ask your PDF anything.</p></header>
+<main>
+<label id="drop">
+  <input type="file" id="file" accept="application/pdf">
+  <strong id="name">Drop a PDF here or click to choose</strong>
+  <span>Up to 4 MB and 100 pages</span>
+</label>
+<p class="note">Your PDF’s text is sent to Google’s Gemini API. Don’t upload private documents.</p>
+<p id="status" role="status"></p>
+<div id="chips" hidden>
+  <button type="button">Summarise this document</button>
+  <button type="button">What are the key points?</button>
+  <button type="button">Are there any dates or deadlines?</button>
+</div>
+<div id="log" aria-live="polite"></div>
+<form id="form">
+  <input id="q" aria-label="Your question" placeholder="Ask a question" maxlength="1000" required>
+  <button id="btn" disabled>Ask</button>
+</form>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
