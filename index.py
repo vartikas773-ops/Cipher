@@ -98,7 +98,8 @@ def ask(q: Question):
     context = "\n\n".join(c.text for c in sources)
     # retrieve() has already checked that the key exists
     try:
-        reply = genai.Client(api_key=os.environ["GEMINI_API_KEY"]).models.generate_content(
+        client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])  # keep a reference or it closes early
+        reply = client.models.generate_content(
             model=MODEL,
             contents=f"Context:\n{context}\n\nQuestion: {q.question}",
             config=types.GenerateContentConfig(system_instruction=SYSTEM),
