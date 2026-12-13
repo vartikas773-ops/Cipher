@@ -51,8 +51,9 @@ def embed(texts):
             )
             vectors += [[round(v, 4) for v in e.values] for e in result.embeddings]
     except Exception as error:
-        logging.error("Gemini error: %s", type(error).__name__)
-        raise HTTPException(502, "Gemini embedding failed. Check the key and rate limit.")
+        code = getattr(error, "code", type(error).__name__)
+        logging.error("Gemini error %s: %s", code, getattr(error, "message", ""))
+        raise HTTPException(502, f"Gemini request failed (error {code}).")
     return vectors
 
 
