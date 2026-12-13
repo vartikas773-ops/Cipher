@@ -104,8 +104,9 @@ def ask(q: Question):
             config=types.GenerateContentConfig(system_instruction=SYSTEM),
         )
     except Exception as error:
-        logging.error("Gemini error: %s", type(error).__name__)
-        raise HTTPException(502, "Gemini request failed. Check the key, model and rate limit.")
+        code = getattr(error, "code", type(error).__name__)
+        logging.error("Gemini error %s: %s", code, getattr(error, "message", ""))
+        raise HTTPException(502, f"Gemini request failed (error {code}).")
     return {"answer": reply.text or "No answer returned.", "model": MODEL,
             "sources": [{"page": c.page, "text": c.text} for c in sources]}
 
