@@ -10,3 +10,6 @@ RAG over one PDF: Gemini embeddings and answers, FastAPI on Vercel.
 
 ## Privacy
 The PDF's text goes to Google for embedding and answering. Do not upload private documents.
+
+## Live
+Test it out yourself: https://cipheranypdf.vercel.app/
